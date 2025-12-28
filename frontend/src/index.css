@@ -1,0 +1,363 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Telegram-inspired base styles */
+@layer base {
+  * {
+    @apply border-telegram-border dark:border-telegram-dark-border;
+  }
+  
+  body {
+    @apply font-telegram text-telegram-text-primary bg-telegram-bg-primary antialiased;
+    font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+  }
+  
+  /* Dark mode base styles */
+  [data-theme="telegram-dark"] body {
+    @apply text-telegram-dark-text-primary bg-telegram-dark-bg-primary;
+  }
+  
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-telegram-border dark:bg-telegram-dark-border rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-telegram-text-muted dark:bg-telegram-dark-text-muted;
+  }
+  
+  /* Selection styling */
+  ::selection {
+    @apply bg-telegram-accent text-white;
+  }
+  
+  /* Focus styles */
+  :focus-visible {
+    @apply outline-none ring-2 ring-telegram-accent ring-opacity-50;
+  }
+}
+
+/* Telegram-inspired component styles */
+@layer components {
+  /* Message bubbles */
+  .message-sent {
+    @apply bg-telegram-bg-sent text-telegram-text-primary rounded-message shadow-message;
+    background: linear-gradient(135deg, #8ed0f9 0%, #6fb8f5 100%);
+  }
+  
+  .message-received {
+    @apply bg-telegram-bg-received text-telegram-text-primary rounded-message shadow-message border border-telegram-border;
+  }
+  
+  [data-theme="telegram-dark"] .message-sent {
+    @apply bg-telegram-dark-bg-sent text-telegram-dark-text-primary;
+    background: linear-gradient(135deg, #2b5278 0%, #234566 100%);
+  }
+  
+  [data-theme="telegram-dark"] .message-received {
+    @apply bg-telegram-dark-bg-received text-telegram-dark-text-primary border-telegram-dark-border;
+  }
+  
+  /* Chat items */
+  .chat-item {
+    padding: 12px 16px;
+    border-radius: 12px;
+    transition: background-color 0.2s ease;
+    @apply hover:bg-telegram-bg-secondary dark:hover:bg-telegram-dark-bg-secondary cursor-pointer transition-all duration-200;
+  }
+  
+  .chat-item-active {
+    @apply bg-telegram-bg-secondary dark:bg-telegram-dark-bg-secondary;
+  }
+  
+  /* Sidebar items */
+  .sidebar-item {
+    @apply sidebar-item hover:bg-telegram-bg-secondary dark:hover:bg-telegram-dark-bg-secondary;
+  }
+  
+  .sidebar-item-active {
+    @apply bg-telegram-bg-secondary dark:bg-telegram-dark-bg-secondary;
+  }
+  
+  /* Buttons */
+  .btn-telegram {
+    @apply telegram-button bg-telegram-accent hover:bg-telegram-accent-hover text-white shadow-telegram;
+  }
+  
+  .btn-telegram-secondary {
+    @apply telegram-button bg-telegram-bg-secondary hover:bg-telegram-bg-tertiary text-telegram-text-primary border border-telegram-border;
+  }
+  
+  [data-theme="telegram-dark"] .btn-telegram {
+    @apply bg-telegram-dark-accent hover:bg-telegram-dark-accent-hover;
+  }
+  
+  [data-theme="telegram-dark"] .btn-telegram-secondary {
+    @apply bg-telegram-dark-bg-secondary hover:bg-telegram-dark-bg-tertiary text-telegram-dark-text-primary border-telegram-dark-border;
+  }
+  
+  /* Input fields */
+  .input-telegram {
+    @apply telegram-input bg-telegram-bg-primary text-telegram-text-primary;
+  }
+  
+  [data-theme="telegram-dark"] .input-telegram {
+    @apply bg-telegram-dark-bg-primary text-telegram-dark-text-primary border-telegram-dark-border;
+  }
+  
+  /* Online indicator */
+  .online-indicator {
+    @apply w-3 h-3 bg-telegram-online rounded-full border-2 border-white dark:border-telegram-dark-bg-primary;
+  }
+  
+  [data-theme="telegram-dark"] .online-indicator {
+    @apply border-telegram-dark-bg-primary;
+  }
+  
+  /* Unread badge */
+  .unread-badge {
+    @apply bg-telegram-unread text-white text-xs font-medium rounded-full min-w-5 h-5 flex items-center justify-center px-1.5;
+  }
+  
+  [data-theme="telegram-dark"] .unread-badge {
+    @apply bg-telegram-dark-unread;
+  }
+  
+  /* Avatar styles */
+  .avatar-telegram {
+    @apply rounded-full object-cover border-2 border-telegram-border dark:border-telegram-dark-border;
+  }
+  
+  /* Message input area */
+  .message-input-container {
+    @apply bg-telegram-bg-primary border-t border-telegram-border px-4 py-3;
+  }
+  
+  [data-theme="telegram-dark"] .message-input-container {
+    @apply bg-telegram-dark-bg-primary border-telegram-dark-border;
+  }
+  
+  /* Chat header */
+  .chat-header {
+    @apply bg-telegram-bg-primary border-b border-telegram-border px-4 py-3;
+  }
+  
+  [data-theme="telegram-dark"] .chat-header {
+    @apply bg-telegram-dark-bg-primary border-telegram-dark-border;
+  }
+  
+  /* Sidebar */
+  .sidebar-telegram {
+    @apply bg-telegram-bg-primary border-r border-telegram-border;
+  }
+  
+  [data-theme="telegram-dark"] .sidebar-telegram {
+    @apply bg-telegram-dark-bg-primary border-telegram-dark-border;
+  }
+  
+  /* Loading states */
+  .skeleton-telegram {
+    @apply bg-telegram-bg-secondary dark:bg-telegram-dark-bg-secondary rounded;
+  }
+  
+  /* Modal overlay */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-50 backdrop-blur-telegram flex items-center justify-center z-50;
+  }
+  
+  /* Card styles */
+  .card-telegram {
+    @apply bg-telegram-bg-primary rounded-card shadow-telegram border border-telegram-border;
+  }
+  
+  [data-theme="telegram-dark"] .card-telegram {
+    @apply bg-telegram-dark-bg-primary border-telegram-dark-border;
+  }
+}
+
+/* Utility classes for responsive design */
+@layer utilities {
+  /* Hide on mobile */
+  .hide-mobile {
+    @apply hidden lg:block;
+  }
+  
+  /* Show on mobile only */
+  .show-mobile {
+    @apply block lg:hidden;
+  }
+  
+  /* Safe area padding for mobile */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  /* Touch-friendly sizes */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Prevent horizontal overflow */
+  .no-overflow-x {
+    overflow-x: hidden;
+  }
+
+  /* Ensure proper text wrapping */
+  .break-words {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .overflow-wrap-anywhere {
+    overflow-wrap: anywhere;
+  }
+  
+  /* Smooth scrolling */
+  .smooth-scroll {
+    scroll-behavior: smooth;
+  }
+  
+  /* Prevent text selection */
+  .no-select {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Animation classes */
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-message-slide {
+  animation: messageSlideIn 0.3s ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.3s ease-out;
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    @apply text-black bg-white;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .message-sent,
+  .message-received {
+    @apply border-2 border-current;
+  }
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 768px) {
+  /* Prevent zoom on input focus */
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+  
+  /* Optimize scrolling for mobile */
+  .smooth-scroll {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  
+  /* Ensure buttons are properly sized for touch */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px;
+  }
+  
+  /* Prevent horizontal scrolling */
+  body {
+    overflow-x: hidden;
+  }
+  
+  /* Optimize message layout for mobile */
+  .message-bubble {
+    max-width: 85% !important;
+  }
+}
+
+/* Tablet-specific optimizations */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .message-bubble {
+    max-width: 75% !important;
+  }
+}
+
+/* Desktop-specific optimizations */
+@media (min-width: 1024px) {
+  .message-bubble {
+    max-width: 70% !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

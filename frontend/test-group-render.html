@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Render Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-box { 
+            border: 2px solid #007bff; 
+            padding: 20px; 
+            margin: 10px 0; 
+            background: #f8f9fa;
+        }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <h1>Group Chat Component Test</h1>
+    
+    <div class="test-box">
+        <h2>Component Status Check</h2>
+        <p id="status">Checking...</p>
+    </div>
+
+    <script>
+        // Test if components are loading correctly
+        setTimeout(() => {
+            document.getElementById('status').innerHTML = 
+                '<span class="success">✓ Test page loaded successfully</span><br>' +
+                'This confirms basic HTML rendering works.<br>' +
+                'The issue is likely in React component logic or store integration.';
+        }, 1000);
+    </script>
+</body>
+</html>
